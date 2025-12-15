@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            width: 16vw;
+            height: 50vh;
+            background-color: rgb(167, 189, 189);
+            margin-left: 40%;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <h2 style="margin-left: 25%;font-size: 2vh;">Login | </h2><h2 style="margin-left: 47%;margin-top: -4.7vh;color: green;font-size: 2vh;">Register</h2>
+        <h4 style="margin-left: 9%;font-size: 1.2vh;">Enter your email and password to register</h4>
+        <form action="hidob"><br><br>
+            <input style="width: 12vw;height: 2.5vh;margin-top: -6vh;display: grid;margin-left: 9%;" id="name" type="name" placeholder="Username"> <br><br>
+            <input style="width: 12vw;height: 2.5vh;margin-top: -4vh;display: grid;margin-left: 9%;" id="email" type="email" placeholder="Enter your email address"><br><br>
+            <input style="width: 12vw;height: 2.5vh;margin-top: -4vh;display: grid;margin-left: 9%;" type="password" id="password" placeholder="Password"><br><br>
+            <input style="width: 12vw;height: 2.5vh;margin-top: -4vh;display: grid;margin-left: 9%;" type="password" id="password2" placeholder="Confirm Password"><br><br>
+            <button style="width: 12.5vw;height: 3vh;background-color: green;color: white;
+            margin-left: 9%;margin-top: -3vh;display: grid;"><h2 style="font-size: 1.4vh;margin-top: 0.1vh;">Register</h2></button>
+            <hr style="width: 3vw;margin-left: 1.5vw;margin-top: 3vh;"><h3 style="margin-top: -2.2vh;margin-left: 5vw;font-size: 1.5vh;">Or register with</h3><hr style="width: 3vw;margin-left: 11vw;margin-top: -2.5vh;">
+            <button style="width: 12.5vw;height: 3vh;
+            margin-left: 9%;margin-top: 2vh;display: grid;"><h3 style="margin-top: 0.1vh;">Continue with Google</h3></button><br><br>
+            <button style="width: 12.5vw;height: 3vh;
+            margin-left: 9%;margin-top: -3vh;display: grid;"><h3 style="margin-top: 0.1vh;">Continue with Facebook</h3></button>
+        </form>
+
+        <script>
+            let form = document.getElementById("form");
+            form.addEventListener("hisob", function(event){
+                event.preventDefault();
+                const name = document.getElementById("name").value;
+                const email = document.getElementById("email").value;
+                const password = document.getElementById("password").value;
+                const password2 = document.getElementById("password2").value;
+                const user = {
+                    name,
+                    email,
+                    password,
+                    password2
+                }
+                localStorage.setItem("user", JSON.stringify(user));
+                let getUser = localStorage.getItem("user");
+                getUser = JSON.parse(getUser);
+                window.localStorage.href = "next.html";
+            })
+        </script>
+    </div>
+</body>
+</html>
